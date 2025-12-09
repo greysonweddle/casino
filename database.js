@@ -61,7 +61,7 @@ class Database {
   getSocket(socketId) {
     return this.sockets.get(socketId)
   }
-  getgameId(socketId) {
+  getGameId(socketId) {
     return this.socketIds.get(socketId)
   }
   getGame(socketId) {
