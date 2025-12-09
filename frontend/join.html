@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Game</title>
+  <style>
+    /* Body style */
+    body {
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    /* Heading style */
+    h1 {
+      color: #333;
+    }
+    /* Input/button style */
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar container -->
+  <div id="navbar-container"></div>
+  <h1>Join a Game</h1>
+  <!-- Game code input box & button -->
+  <input type="text" id="gameCode" placeholder="Enter Game Code" required>
+  <br>
+  <button onclick="joinGame()">Join Game</button>
+  <br>
+  
+  <!-- Loadnav script -->
+  <script src="/loadnav.js"></script>
+  <!-- join.js -->
+  <script src="/join.js"></script>
+</body>
+</html>

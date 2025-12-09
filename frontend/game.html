@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/cards.css">
+  <style>
+  /* Page container */
+  .container {
+    display: flex;
+    flex-direction: row;
+  }
+  /* Split page in half */
+  .left-panel, .right-panel {
+    flex: 1;
+  }
+  .playing {
+    display: flex; /* Align cards horizontally (if required) */
+    flex-wrap: wrap; /* Allow cards to wrap to the next line if needed */
+    height: 175px; /* Height for two playing cards */
+    justify-content: center; /* Optional: Center cards horizontally */
+    align-items: center; /* Center card vertically if needed */
+  }
+  .playing > * {
+    margin: 50px;
+  }
+  /* Container for action buttons */
+  .button-container {
+    display: flex;
+    justify-content: left;
+    gap: 10px;
+    padding: 20px;
+  }
+  /* Action button styling */
+  .action {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  /* On hover */
+  .action:hover {
+    background-color: #45a049;
+  }
+  /* For disabled buttons */
+  .action:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    transform: scale(1);
+  }
+  /* Chatbox class */
+  .chatbox {
+    border: 1px solid #ccc;
+    width: 400px;
+    height: 310px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  /* Chat messages class */
+  .chat-message {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #ccc;
+  }
+  </style>
+</head>
+
+<!-- HTML body -->
+<body>
+  <!-- Container for navigation buttons -->
+  <div id="navbar-container"></div>
+
+  <!-- Wrapper for playing cards -->
+  <div class="playingCards">
+
+  <!-- Container for page division -->
+  <div class="container">
+
+    <!-- Left side of the page -->
+    <div class="left-panel">
+      <!-- Opponent's hand -->
+      <h2>Opponent's Hand</h2>
+      <ul id="oppHand" class="table"></ul><br>
+      <div style="clear: both;"></div>
+
+      <!-- Table -->
+      <h2>Table</h2>
+      <ul id="table" class="table playing"></ul><br>
+      <div style="clear: both;"></div>
+
+      <!-- Player's hand -->
+      <h2>Player Hand</h2>
+      <ul id="hand" class="table" style="height: 75px"></ul>
+      <div style="clear: both;"></div>
+
+      <!-- Action buttons -->
+      <div class="button-container"><button onclick="playCard('place')" id="placeButton" class="action" disabled type="button" name="button">Place</button>
+        <button onclick="playCard('build')" id="buildButton" class="action"disabled type="button" name="button">Build</button>
+        <button onclick="playCard('match')" id="matchButton" class="action" disabled type="button" name="button">Match</button>
+        <button onclick="playCard('take')" id="takeButton" class="action" disabled type="button" name="button">Take</button>
+        <button onclick="playCard('build-and-take')" id="bATButton" class="action" disabled type="button" name="button">Build & Take</button>
+      </div>
+  </div>
+  <!-- Right side of the page -->
+  <div class="right-panel">
+    <!-- Information labels -->
+    <h2 id="deckLabel">Deck | 5 Draws Remaining</h2>
+    <ul id="deckGraphic" class="deck"></ul>
+    <h2 id="round">Round: 1</h2>
+    <h2 id="dealer">Dealer: Opponent</h2>
+    <h2 id="uScore">Your Score: 0</h2>
+    <h2 id="oppScore">Opponent Score: 0</h2>
+    <h2 id="collCount">Collected Cards: 0</h2>
+
+    <!-- Chatbox -->
+    <div id="chatbox" class="chatbox">
+      <div id="messages" class="chat-message"></div>
+      <!-- Chatbox input -->
+      <div style="display: flex; padding: 10px; background-color: #fff; border-top: 1px solid #ccc;">
+        <textarea id="messageInput" placeholder="Type your message" style="flex-grow: 1; height: 50px; box-sizing: border-box; border-radius: 4px; border: 1px solid #ddd; padding: 5px;"></textarea>
+        <button id="sendButton" style="margin-left: 5px; padding: 10px; background-color: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Send</button>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <!-- Page script for loading navigation bar -->
+  <script src="/loadnav.js" defer></script>
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Establish socket connection -->
+  <script src="/establishsock.js"></script>
+  <!-- Game.js script -->
+  <script src="/game.js"></script>
+  </body>
+</html>

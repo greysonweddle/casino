@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Game</title>
+    <style>
+      /* Body style */
+      body {
+        background-color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 50px;
+      }
+      /* Heading style */
+      h1 {
+        color: #333;
+      }
+      /* Select/button styles */
+      select, button {
+        padding: 10px;
+        margin: 10px;
+        font-size: 16px;
+      }
+    </style>
+</head>
+<body>
+  <!-- Navbar container -->
+  <div id="navbar-container"></div>
+  <h1>Create Your Game</h1>
+  <label for="opponent">Select Opponent:</label>
+    <select id="opponent">
+      <option value="default">Sandbox Bot (Only places down cards)</option>
+      <option value="match">Match Bot (Only matches cards)</option>
+      <option value="build">Build Bot (Builds)</option>
+      <option value="human">Human Player (Send them your code!)</option>
+    </select>
+    <br>
+    <button onclick="createGame()">Create Game</button>
+    <br>
+    <!-- loadnav script -->
+    <script src="/loadnav.js" defer></script>
+    <!-- create.js script -->
+    <script src="/create.js" defer></script>
+</body>
+</html>
