@@ -73,7 +73,6 @@ const ws = new Server(http.createServer((req, res) => {
       dat += d;
     })
     req.on('end', () => {
-      console.log(dat)
       dat = JSON.parse(dat);
       // If invalid type provided:
       if(!['default', 'match', 'build', 'human'].includes(dat.type)) {
@@ -85,7 +84,6 @@ const ws = new Server(http.createServer((req, res) => {
       const gameId = Date.now().toString().slice(3);
       // db.addGame(gameId, null)
       games.set(gameId, new Game('human', dat.type));
-      console.log('human against ', dat.type)
       db.addGame(gameId, null, dat.type === 'human' ? null : 'bot')
       res.writeHead(200);
       res.end(JSON.stringify({gameId: gameId}))
@@ -101,7 +99,6 @@ const ws = new Server(http.createServer((req, res) => {
       dat = JSON.parse(dat);
       if(games.has(dat.gameId)) {
         const game = db.getGameById(dat.gameId);
-        console.log('found ', game)
         if(game.p1 !== null && game.p2 !== null) {
           res.writeHead(402);
           res.end('Game already full!')
@@ -211,7 +208,6 @@ ws.on('connection', (socket) => {
   socket.on('disconnect', () => {
     if(socket.game) {
       let game = db.getGame(socket.id);
-      console.log(game)
       if(socket.id === game?.p1) {
         if(db.hasSocket(game.p2)) db.getSocket(game.p2).emit('playerDisconnected')
       }

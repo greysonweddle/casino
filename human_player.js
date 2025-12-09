@@ -52,7 +52,7 @@ process.on('message', (data) => {
 
     // Otherwise error
     else {
-      throw console.log(`Invalid action: ${action}`);
+      throw console.error(`Invalid action: ${action}`);
     }
   }
 })

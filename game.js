@@ -59,7 +59,6 @@ class Game {
           await this.sendData(this.p1, 'playTurn', [this.table])
         }
         turn++;
-        // console.log(this.table.toString())
       }
       // Have last player to take cards somehow collect rest from table
       let ar = this.table.clearTable();
