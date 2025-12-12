@@ -51,6 +51,7 @@ socket.on('gameUpdate', (msg) => {
       updateTable(msg.args[0].contents)
       isTurn = true; pMid = msg.mid;
       socket.emit('getGameData', 'getOppHandCount')
+      document.getElementById('curTurn').innerHTML = `Current Turn: ${isTurn ? 'You' : 'Opponent'}`
       break;
 
     case 'invalidMove':
@@ -112,6 +113,7 @@ socket.on('gameUpdate', (msg) => {
     // Server specific methods
     case 'updateTable':
       updateTable(msg.args[0].contents)
+      document.getElementById('curTurn').innerHTML = `Current Turn: ${isTurn ? 'You' : 'Opponent'}`
       break;
 
     case 'updateOppHandCount':

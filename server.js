@@ -209,7 +209,7 @@ ws.on('connection', (socket) => {
     if(socket.game) {
       let game = db.getGame(socket.id);
       if(socket.id === game?.p1) {
-        if(db.hasSocket(game.p2)) db.getSocket(game.p2).emit('playerDisconnected')
+        if(db.hasSocket(game.p2)) db.getSocket(game.p2).emit('playerDisconnected');
       }
       else if(socket.id === game?.p2) {
         if(db.hasSocket(game.p1)) db.getSocket(game.p1).emit('playerDisconnected');
