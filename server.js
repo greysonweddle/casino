@@ -263,6 +263,10 @@ async function playerListener(msg, socket) {
       db.removeGame(game)
     }
 
+    if(msg.action === 'invalidMove') {
+      socket.emit('invalidMove', msg.args);
+    }
+
     // Send along the message:
     socket.emit('gameUpdate', JSON.stringify(msg))
   }

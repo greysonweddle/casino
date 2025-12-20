@@ -54,10 +54,6 @@ socket.on('gameUpdate', (msg) => {
       document.getElementById('curTurn').innerHTML = `Current Turn: ${isTurn ? 'You' : 'Opponent'}`
       break;
 
-    case 'invalidMove':
-      window.alert(msg.error)
-      break;
-
     case 'draw':
       document.getElementById('deckLabel').textContent = `Deck | ${cardsRemaining / 8} Draws Remaining`
       document.getElementById('deckGraphic').innerHTML = '<li><div class="card back">*</div></li>'.repeat(cardsRemaining > 0 ? cardsRemaining : 0)
@@ -154,6 +150,12 @@ socket.on('messageReceived', function(data) {
   messagesDiv.appendChild(messageElement);
   messagesDiv.scrollTop = messagesDiv.scrollHeight; // Auto-scroll to latest message
 });
+
+// Listener for invalid moves
+socket.on('invalidMove', args => {
+  let err = args[0];
+  window.alert(err);
+})
 
 // Function for sending messages in chat
 document.getElementById("sendButton").addEventListener("click", function() {

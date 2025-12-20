@@ -1,4 +1,5 @@
 const Card = require('../card.js')
+const { format } = require('util')
 class Player {
   constructor(isPlayerOne = false, name = 'Default Player') {
     // The player's current hands of card
@@ -120,6 +121,10 @@ class Player {
       else return console.error('Invalid table provided!');
     });
     return table.contents;
+  }
+  // Called whenever the player attempts to play an invalid move
+  invalidMove(err, action, card, target, bnum, aux) {
+    console.error(`When attempting to '${action}', there was the following error: ${err}\nPlayer card: ${format(card)}\nTarget card: ${format(target)}\nBuild number: ${bnum}, \nAuxiliary cards: ${format(aux)}`);
   }
 
   // New creations that inherit Player are expected to implement this function, the default is to simply place the first card in the player's hand on the table

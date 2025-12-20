@@ -20,9 +20,7 @@ process.on('message', (data) => {
   // If this is the player's move:
   if(action === 'userMove') {
     // Check if valid, if so, send to table, otherwise, inform server
-    const validation = validateUserMove(args);
-    if(validation.isValid) process.send(JSON.stringify({mid: mid, res: args[1], p: PLAYER_NUM}) + '\n')
-    else process.send(JSON.stringify({server: true, action: 'invalidMove', mid: mid, error: validation.error}))
+    process.send(JSON.stringify({mid: mid, res: args[1], p: PLAYER_NUM}) + '\n')
   }
 
   // Otherwise, just execute & return:
@@ -31,8 +29,9 @@ process.on('message', (data) => {
     if(typeof player[action] === 'function') {
 
       // Actions that get 'interrupted' by the server as they require user action
-      if(['playTurn'].includes(action)) {
-        return process.send(JSON.stringify({server: true, mid: mid, action: action, args: args}))
+      if(['playTurn', 'invalidMove'].includes(action)) {
+        if(action === 'playTurn') return process.send(JSON.stringify({server: true, mid: mid, action: action, args: args}))
+        else if(action === 'invalidMove') return process.send(JSON.stringify({server: true, mid: mid, action: action, args: args}))
       }
 
       // Actions that do not get interrupted by the server:
